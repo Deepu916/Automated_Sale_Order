@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="auto_sale_order_wizard_form" model="ir.ui.view">
+        <field name="name">auto.sale.order.wizard.form</field>
+        <field name="model">auto.sale.order</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="product_id" readonly="1"/>
+                    <field name="variant_id" domain="[('product_tmpl_id','=', product_id)]"/>
+                    <field name="customer_id"/>
+                    <field name="quantity"/>
+                    <field name="price" readonly="1"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"/>
+                    <button string="Cancel" class="btn-primary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

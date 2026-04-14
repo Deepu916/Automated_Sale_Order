@@ -1,16 +1,19 @@
-from odoo import fields,models
+"""Product Template Inherit"""
+# -*- coding: utf-8 -*-
+from odoo import models
 
 
 class ProductTemplateInherit(models.Model):
+    """Product Template Inherit Model"""
     _inherit = "product.template"
 
     def action_sale_order(self):
-        print(self.id)
+        """Sale Order Action"""
         return {
             "name": "Sale Order",
             "type": 'ir.actions.act_window',
-            "res_model": "product.template.wizard",
+            "res_model": "auto.sale.order",
             "view_mode": "form",
             "target": "new",
-            "context": {'default_product_id': self.id,'default_unit_price': self.list_price}
+            "context": {'default_product_id': self.id}
         }

@@ -1,1 +1,3 @@
-from . import product_template_wizard
+# -*- coding: utf-8 -*-
+"""Model"""
+from . import auto_sale_order
